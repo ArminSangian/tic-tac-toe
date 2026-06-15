@@ -35,13 +35,18 @@ function handleClick(e){
     if (!gameactive || board[index]) return;
     board[index] = currentPlayer;  /*update array */
     e.target.textContent = currentPlayer; /*update html */
+    if(currentPlayer === 'X'){
+        e.target.classList.add('x');
+    } else {
+        e.target.classList.add('o');
+    }
     checkwin();
     currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
 
 }
 cells.forEach(cell => cell.addEventListener('click', handleClick));
 restartBtn.addEventListener('click', () => {
-    board = ['', '', '', '', '', '', '', '', '', ''];
+    board = ['', '', '', '', '', '', '', '', ''];
     gameactive = true;
     currentPlayer = 'X';
     cells.forEach(c => (c.textContent = ''));
