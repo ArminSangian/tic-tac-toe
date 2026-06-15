@@ -12,7 +12,6 @@ body{
     justify-content:center;
     align-items:center;
     font-family:Arial, Helvetica, sans-serif;
-
     background:linear-gradient(135deg,#1e1e2f,#2a2a45);
 }
 
@@ -24,9 +23,10 @@ body{
 }
 
 .board{
+    position:relative;
     display:grid;
-    grid-template-columns:repeat(3,120px);
-    grid-template-rows:repeat(3,120px);
+    grid-template-columns:repeat(3,min(28vw,120px));
+    grid-template-rows:repeat(3,min(28vw,120px));
     gap:10px;
     padding:20px;
     background:rgba(255,255,255,0.05);
@@ -35,20 +35,16 @@ body{
 }
 
 .cell{
-    width:120px;
-    height:120px;
-
+    width:min(28vw,120px);
+    height:min(28vw,120px);
     background:rgba(255,255,255,0.1);
     border-radius:15px;
-
     display:flex;
     justify-content:center;
     align-items:center;
-
-    font-size:70px;
+    font-size:min(15vw,70px);
     font-weight:bold;
     color:white;
-
     cursor:pointer;
     transition:0.25s;
 }
@@ -57,6 +53,7 @@ body{
     background:rgba(255,255,255,0.2);
     transform:scale(1.05);
 }
+
 .cell.x{
     color:black;
 }
@@ -64,6 +61,13 @@ body{
 .cell.o{
     color:white;
 }
+
+.cell.khat{
+    background:rgba(255,255,255,0.3);
+    border:3px solid yellow;
+    transform:scale(1.1);
+}
+
 .controls{
     margin-top:30px;
 }
@@ -74,11 +78,9 @@ body{
     border:none;
     border-radius:10px;
     cursor:pointer;
-
     background:linear-gradient(45deg,#ff7b00,#ffb347);
     color:white;
     font-weight:bold;
-
     transition:0.25s;
 }
 
@@ -87,6 +89,63 @@ body{
     box-shadow:0 5px 20px rgba(0,0,0,0.3);
 }
 
-.restart:active{
-    transform:scale(0.95);
+/* ✅ FIXED WIN LINE */
+
+.winline{
+    position:absolute;
+    height:8px;
+    width:100%;
+    background:yellow;
+    border-radius:6px;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
 }
+
+.winline.display{
+    display:none;
+}
+
+/* Horizontal */
+
+.winline.firsthorizontal{
+    top:18.66%;
+}
+
+.winline.middlehorizontal{
+    top:50%;
+}
+
+.winline.finishhorizontal{
+    top:80.33%;
+}
+
+/* Vertical */
+
+.winline.firstvertical{
+    left:18.96%;
+    transform:translate(-50%,-50%) rotate(90deg);
+}
+
+.winline.middlevertical{
+    left:50%;
+    transform:translate(-50%,-50%) rotate(90deg);
+}
+
+.winline.finishvertical{
+    left:81.23%;
+    transform:translate(-50%,-50%) rotate(90deg);
+}
+
+/* Diagonal */
+
+.winline.lefttoright{
+    width:140%;
+    transform:translate(-50%,-50%) rotate(45deg);
+}
+
+.winline.righttoleft{
+    width:140%;
+    transform:translate(-50%,-50%) rotate(-45deg);
+}
+
